@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090912" />
+  <title>Cosmic Koala Command Center</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080810;--panel:#11111a;--panel2:#171224;--text:#f5f3ff;--muted:#b7b1c7;--purple:#9b6cff;--violet:#6f46ff;--line:#2d2442;--green:#71e2a1}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 15% 15%,#25194a 0,transparent 30%),radial-gradient(circle at 85% 5%,#14254a 0,transparent 24%),linear-gradient(180deg,#07070d,#0a0913 55%,#07070c);color:var(--text)}
+    body{display:flex;justify-content:center;padding:24px 16px 40px}
+    main{width:min(720px,100%)}
+    .hero{padding:28px 22px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(180deg,rgba(27,19,48,.94),rgba(15,15,23,.96));box-shadow:0 20px 70px rgba(0,0,0,.36)}
+    .seal{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-size:40px;margin-bottom:16px;background:radial-gradient(circle at 35% 30%,#b99cff,#6f46ff 48%,#20133f 72%);box-shadow:0 0 36px rgba(155,108,255,.28)}
+    .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#c9b8ff;font-weight:800;margin-bottom:8px}
+    h1{font-size:clamp(31px,8vw,52px);line-height:1.02;margin:0 0 12px;letter-spacing:-.03em}
+    .sub{font-size:18px;line-height:1.55;color:var(--muted);margin:0 0 22px}
+    .version{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:999px;background:#181322;border:1px solid #34284d;color:#d9ccff;font-weight:700;margin-bottom:18px}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(113,226,161,.55)}
+    .download{display:block;width:100%;text-align:center;text-decoration:none;color:white;font-size:20px;font-weight:900;padding:17px 20px;border-radius:16px;background:linear-gradient(135deg,var(--purple),var(--violet));box-shadow:0 12px 30px rgba(111,70,255,.28);margin-top:4px}
+    .download:active{transform:translateY(1px)}
+    .note{margin:14px 2px 0;color:#aca4bd;font-size:14px;line-height:1.45}
+    section{margin-top:18px;padding:22px;border-radius:22px;border:1px solid var(--line);background:rgba(16,16,24,.92)}
+    h2{font-size:23px;margin:0 0 14px}
+    ol{margin:0;padding-left:23px;color:#ddd8e9;font-size:17px;line-height:1.65}
+    .plain{font-size:17px;color:#ddd8e9;line-height:1.6;margin:0}
+    .trust{display:grid;gap:10px;margin-top:14px}
+    .trust div{padding:13px 14px;border-radius:14px;background:#121019;border:1px solid #282034;color:#cfc8dc;font-size:15px}
+    footer{text-align:center;color:#777083;font-size:13px;margin-top:22px;padding:0 8px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div class="seal" aria-hidden="true">🐨</div>
+      <div class="eyebrow">Cosmic Koala</div>
+      <h1>Command Center</h1>
+      <p class="sub">Private operator app for the Cosmic Koala business. Download the Android build directly below.</p>
+      <div class="version"><span class="dot"></span> Current version: v0.2.4</div>
+      <a class="download" href="Cosmic-Koala-Command-Center-v0.2.4.apk" download>Download Android App</a>
+      <p class="note">No ChatGPT account or GitHub account is required to install the app.</p>
+    </div>
+
+    <section>
+      <h2>Install on Android</h2>
+      <ol>
+        <li>Tap <strong>Download Android App</strong>.</li>
+        <li>If Android asks, allow installs from your browser or Files app.</li>
+        <li>Open the downloaded APK and tap <strong>Install</strong>.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Before installing</h2>
+      <p class="plain">Android may warn that this app was downloaded outside the Play Store. That is expected for this private test build. Only install it if you received this page from Cosmic Koala.</p>
+      <div class="trust">
+        <div>✓ No ChatGPT login required</div>
+        <div>✓ No GitHub login required</div>
+        <div>✓ Built for Android</div>
+      </div>
+    </section>
+
+    <footer>Cosmic Koala Command Center · Android test distribution</footer>
+  </main>
+</body>
+</html>
