@@ -43,7 +43,7 @@ async function stageBellaRelease({channelDir,build,targetSha256,supportedBases,s
     if(r.exit_code!==0||r.session_id||typeof r.output!=="string")throw Error("Build host unavailable or command incomplete");
     return r.output;
   }
-  const manifest=JSON.parse(await python(`import sys,pathlib,re,json,hashlib
+  const manifest=JSON.parse(await python(String.raw`import sys,pathlib,re,json,hashlib
 p=pathlib.Path(sys.argv[1])
 if not p.is_dir() or p.is_symlink(): raise SystemExit("invalid channel directory")
 out=[]
@@ -62,7 +62,7 @@ print(json.dumps(out,separators=(",",":")))`,[channelDir]));
   const staged=[];
   for(const entry of manifest){
     const res=await relayEncryptedEntry(entry,
-      async(name,offset,length)=>await python(`import sys,pathlib,re
+      async(name,offset,length)=>await python(String.raw`import sys,pathlib,re
 p=pathlib.Path(sys.argv[1]); n=sys.argv[2]
 if not re.fullmatch(r"[a-f0-9]{64}\\.part|coach\\.bella\\.rogpreview\\.index",n): raise SystemExit(2)
 f=p/n
