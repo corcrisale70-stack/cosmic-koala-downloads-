@@ -20,3 +20,9 @@ No test publishes an index or signs an APK. If the execution host is down AND no
 
 ## Preflight
 This isolated branch uses the unchanged live Bella part and index blobs, a separate runbook file, and a non-production ref. Main, Midnight Seven and existing update contents are not to be modified by the preflight.
+
+## Automated staging relay implementation
+
+Use BELLA-RELAY.js from this branch in tool orchestration on the healthy build host (not browser JavaScript and not Node). The script streams only approved encrypted channel files in bounded 32 KiB pieces through command results into the connected GitHub blob API, checks the expected Git blob SHA and byte-for-byte readback, verifies the complete staged tree, and moves only a fresh staging branch. It does not need terminal access to github.com and it never updates main. Thus once an encrypted package is staged, another conversation can finish publishing without the original host. Do not echo key material, raw APKs or local phone data. Do not create a stage for an unverified release.
+
+Preflight evidence: 699,088 existing ciphertext bytes relayed in 22 pieces and written/read back via the real GitHub connector (identical blob SHA). Five negative tests rejected path traversal, truncation, non-base64 text, wrong blob SHA, and corrupted readback. JavaScript syntax and a mocked full healthy-host flow with actual prior-channel ciphertext and index (699,908 bytes) passed. The real command-to-connector bridge and Bella 16.3 payload were NOT exercised: the selected environment failed to start and the signed 16.3 package was not found in persistent storage. This is a staging implementation, not proof of a complete release or on-phone update.
